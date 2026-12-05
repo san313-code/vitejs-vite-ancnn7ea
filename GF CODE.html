@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#451b32">
+    <meta name="description" content="A little birthday surprise, made with love.">
+    <title>For My Queen — Happy Birthday Nana</title>
+    <link rel="stylesheet" href="suprise%20overlay.css">
+    <style>
+        :root {
+            color-scheme: dark;
+            --plum: #451b32;
+            --wine: #6b2947;
+            --rose: #ee9aaa;
+            --cream: #fff8f1;
+            --ink: #482b39;
+            --muted: #f7dce2;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-width: 320px;
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(238, 154, 170, .22), transparent 48%),
+                linear-gradient(155deg, #57213b 0%, var(--plum) 48%, #2f1828 100%);
+            color: var(--cream);
+            font-family: Georgia, "Times New Roman", serif;
+            text-align: center;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        .page {
+            position: relative;
+            display: grid;
+            min-height: 100vh;
+            place-items: center;
+            padding: 48px 20px 28px;
+            isolation: isolate;
+        }
+
+        .page::before,
+        .page::after {
+            position: fixed;
+            z-index: -1;
+            color: rgba(255, 220, 228, .12);
+            font-size: clamp(110px, 20vw, 260px);
+            pointer-events: none;
+        }
+
+        .page::before {
+            top: 5%;
+            left: 3%;
+            content: "✧";
+        }
+
+        .page::after {
+            right: 4%;
+            bottom: 3%;
+            content: "♡";
+        }
+
+        .card {
+            width: min(100%, 700px);
+            padding: clamp(28px, 7vw, 66px);
+            border: 1px solid rgba(255, 240, 231, .2);
+            border-radius: 28px;
+            background: rgba(255, 248, 241, .07);
+            box-shadow: 0 28px 90px rgba(20, 7, 16, .3);
+            backdrop-filter: blur(8px);
+        }
+
+        .eyebrow {
+            margin: 0 0 18px;
+            color: var(--rose);
+            font-family: Arial, sans-serif;
+            font-size: .73rem;
+            font-weight: 700;
+            letter-spacing: .24em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: clamp(2.45rem, 8vw, 4.7rem);
+            font-weight: 400;
+            line-height: 1.08;
+            text-wrap: balance;
+        }
+
+        h1 span {
+            color: #ffb9c6;
+            font-style: italic;
+        }
+
+        .intro {
+            max-width: 470px;
+            margin: 20px auto 0;
+            color: var(--muted);
+            font-size: clamp(1rem, 2.7vw, 1.15rem);
+            line-height: 1.8;
+        }
+
+        .cake {
+            margin: 26px 0;
+            font-size: clamp(4.5rem, 15vw, 7rem);
+            line-height: 1.1;
+            filter: drop-shadow(0 10px 24px rgba(255, 167, 188, .2));
+            animation: bob 3.2s ease-in-out infinite;
+        }
+
+        .dedication {
+            margin: 0;
+            font-size: clamp(1.35rem, 4vw, 1.8rem);
+            font-weight: 400;
+        }
+
+        .message {
+            max-width: 490px;
+            margin: 14px auto 28px;
+            color: var(--muted);
+            line-height: 1.8;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .button {
+            min-height: 50px;
+            padding: 13px 22px;
+            border: 1px solid transparent;
+            border-radius: 999px;
+            background: var(--cream);
+            color: var(--ink);
+            cursor: pointer;
+            font-family: Arial, sans-serif;
+            font-size: .94rem;
+            font-weight: 700;
+            transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+            background: #ffe4e8;
+            box-shadow: 0 8px 24px rgba(20, 7, 16, .2);
+        }
+
+        .button:focus-visible {
+            outline: 3px solid #ffc8d2;
+            outline-offset: 4px;
+        }
+
+        .button-secondary {
+            border-color: rgba(255, 248, 241, .48);
+            background: transparent;
+            color: var(--cream);
+        }
+
+        .button-secondary:hover {
+            background: rgba(255, 248, 241, .12);
+        }
+
+        .surprise-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        .game-panel {
+            margin: 24px auto 0;
+            padding: 18px;
+            border: 1px solid rgba(255, 248, 241, .18);
+            border-radius: 20px;
+            background: rgba(20, 7, 16, .18);
+        }
+
+        .game-panel[hidden] {
+            display: none;
+        }
+
+        .game-frame {
+            display: block;
+            width: 100%;
+            height: 800px;
+            border: 0;
+            border-radius: 14px;
+            background: #451b32;
+        }
+
+        .game-link {
+            display: inline-block;
+            margin-top: 12px;
+            color: #ffd3dc;
+            font-family: Arial, sans-serif;
+            font-size: .9rem;
+        }
+
+        .game-link:focus-visible {
+            outline: 2px solid #ffc8d2;
+            outline-offset: 4px;
+        }
+
+        .letter {
+            margin: 26px auto 0;
+            padding: clamp(22px, 5vw, 36px);
+            border-radius: 18px;
+            background: var(--cream);
+            color: var(--ink);
+            text-align: left;
+            animation: appear .5s ease both;
+        }
+
+        .letter[hidden] {
+            display: none;
+        }
+
+        .letter h2 {
+            margin: 0 0 14px;
+            color: var(--wine);
+            font-size: 1.6rem;
+            font-weight: 400;
+            text-align: center;
+        }
+
+        .letter p {
+            margin: 0;
+            font-size: 1rem;
+            line-height: 1.9;
+            white-space: pre-line;
+        }
+
+        .signoff {
+            margin-top: 20px !important;
+            color: var(--wine);
+            font-size: 1.2rem !important;
+            font-style: italic;
+            text-align: right;
+        }
+
+        .status {
+            min-height: 1.5em;
+            margin: 16px 0 0;
+            color: var(--muted);
+            font-family: Arial, sans-serif;
+            font-size: .9rem;
+        }
+
+        footer {
+            margin-top: 32px;
+            color: rgba(255, 248, 241, .72);
+            font-size: .88rem;
+        }
+
+        .heart {
+            position: fixed;
+            z-index: 3;
+            bottom: -40px;
+            left: var(--left);
+            color: #ff9aaf;
+            font-size: var(--size);
+            line-height: 1;
+            pointer-events: none;
+            animation: float-up var(--duration) ease-out forwards;
+        }
+
+        @keyframes bob {
+            50% { transform: translateY(-9px) rotate(2deg); }
+        }
+
+        @keyframes appear {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float-up {
+            to {
+                opacity: 0;
+                transform: translateY(-110vh) rotate(35deg);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page {
+                padding: 24px 14px;
+            }
+
+            .card {
+                border-radius: 22px;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            .button {
+                width: 100%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+<body class="surprise-open">
+    <div class="surprise-overlay" id="surprise-overlay" role="dialog" aria-modal="true" aria-labelledby="surprise-title">
+        <div class="delivery-stage walk-in" id="delivery-stage" aria-hidden="true">
+            <svg class="delivery-character" viewBox="0 0 240 300" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="120" cy="286" rx="50" ry="9" fill="#57213b" opacity=".3"/>
+                <g class="walking-leg leg-left">
+                    <path d="M91 204h28v62H91z" fill="#34445f"/>
+                    <path d="M82 258h39v17H91q-12 0-12-9z" fill="#252c43"/>
+                </g>
+                <g class="walking-leg leg-right">
+                    <path d="M122 204h28v62h-28z" fill="#40516e"/>
+                    <path d="M119 258h39v8q0 9-12 9h-27z" fill="#252c43"/>
+                </g>
+                <path d="M91 111q29-17 58 0l17 91H74z" fill="#5688c5"/>
+                <path d="M111 107h18v26h-18z" fill="#d99a72"/>
+                <path d="M81 126q-15 7-17 29l-4 30q-1 10 8 11 8 1 11-9l12-38z" fill="#5688c5"/>
+                <path d="M159 126q15 7 17 29l4 30q1 10-8 11-8 1-11-9l-12-38z" fill="#5688c5"/>
+                <path d="M65 187q-4 8 2 13t12-2l5-8q-8-7-19-3zm110 0q4 8-2 13t-12-2l-5-8q8-7 19-3z" fill="#eab18a"/>
+                <circle cx="120" cy="70" r="39" fill="#efbd96"/>
+                <path d="M82 70q-4-34 25-43 34-12 51 12 7 10 1 31l-8-15q-24 2-43-13-7 16-26 20z" fill="#382536"/>
+                <path d="M88 64q-10 3-8 15 2 9 10 7m60-22q10 3 8 15-2 9-10 7" fill="#efbd96"/>
+                <path d="M100 72q5-5 10 0m20 0q5-5 10 0" fill="none" stroke="#382536" stroke-linecap="round" stroke-width="3"/>
+                <circle cx="105" cy="78" r="2.5" fill="#382536"/>
+                <circle cx="135" cy="78" r="2.5" fill="#382536"/>
+                <path d="M111 91q9 8 18 0" fill="none" stroke="#9e4f5c" stroke-linecap="round" stroke-width="3"/>
+                <rect x="75" y="177" width="90" height="69" rx="8" fill="#e84f72"/>
+                <path d="M111 177h18v69h-18z" fill="#ffd66b"/>
+                <path d="M75 190h90v15H75z" fill="#ffd66b"/>
+                <path d="M119 177q-27-4-20-17 8-12 21 9 12-21 21-9 7 13-21 17z" fill="#ffe58d" stroke="#d89a40" stroke-width="2"/>
+            </svg>
+            <button class="surprise-box" id="open-surprise" type="button" aria-label="Open the birthday gift I'm bringing you"></button>
+        </div>
+        <h2 id="surprise-title">A special delivery, just for you!</h2>
+        <p>Tap the gift to open</p>
+    </div>
+
+    <main class="page" id="birthday-page" inert aria-hidden="true">
+        <section class="card" aria-labelledby="birthday-title">
+            <p class="eyebrow">A little celebration for my favorite person</p>
+            <h1 id="birthday-title" tabindex="-1">Happy Birthday,<br><span>Thandiwe Zungu</span> <span aria-hidden="true">♥</span></h1>
+            <p class="intro">Today is all about celebrating the beautiful person who makes my world brighter just by being in it.</p>
+
+            <div class="cake" role="img" aria-label="Birthday cake">🎂</div>
+
+            <h2 class="dedication">To my beautiful girl <span aria-hidden="true">💕</span></h2>
+            <p class="message">I hope your day feels as special, joyful, and loved as you make every day feel for me.</p>
+
+            <div class="actions">
+                <button class="button" id="letter-button" type="button" aria-expanded="false" aria-controls="letter">
+                    Open your birthday letter <span aria-hidden="true">💌</span>
+                </button>
+                <button class="button button-secondary" id="hearts-button" type="button">
+                    Send you some love <span aria-hidden="true">💗</span>
+                </button>
+                <button class="button button-secondary" id="game-button" type="button" aria-expanded="false" aria-controls="game-panel">
+                    Play Catch My Love <span aria-hidden="true">🎮</span>
+                </button>
+                <button class="button button-secondary surprise-link" id="replay-surprise" type="button">
+                    Open your gift again <span aria-hidden="true">🎁</span>
+                </button>
+            </div>
+
+            <section class="game-panel" id="game-panel" aria-label="Birthday mini game" hidden>
+                <iframe class="game-frame" src="about:blank" data-src="Catch My Love.html" title="Catch My Love birthday game" loading="lazy"></iframe>
+                <a class="game-link" href="Catch My Love.html" target="_blank" rel="noopener noreferrer">Open the game in its own tab</a>
+            </section>
+
+            <section class="letter" id="letter" aria-labelledby="letter-title" tabindex="-1" hidden>
+                <h2 id="letter-title">My Love <span aria-hidden="true">❤️</span></h2>
+                <p>Happy birthday, my sweetheart! I wish I could give you the whole world, because you deserve nothing less.
+
+Thank you for being my happiness, my peace, and my favorite person. May this new year bring you laughter, beautiful memories, and all the love your heart can hold.
+
+No matter the distance between us, my heart will always find its way to you. I love you more than words can explain.</p>
+                <p class="signoff">Forever yours Sanele. ❤️</p>
+            </section>
+
+            <p class="status" id="status" role="status" aria-live="polite"></p>
+            <footer>Made with endless love, just for you <span aria-hidden="true">♥</span></footer>
+        </section>
+    </main>
+
+    <script>
+        const letterButton = document.getElementById("letter-button");
+        const letter = document.getElementById("letter");
+        const heartsButton = document.getElementById("hearts-button");
+        const gameButton = document.getElementById("game-button");
+        const gamePanel = document.getElementById("game-panel");
+        const gameFrame = gamePanel.querySelector("iframe");
+        const status = document.getElementById("status");
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+        const surpriseOverlay = document.getElementById("surprise-overlay");
+        const deliveryStage = document.getElementById("delivery-stage");
+        const birthdayPage = document.getElementById("birthday-page");
+        const openSurpriseButton = document.getElementById("open-surprise");
+        const replaySurpriseButton = document.getElementById("replay-surprise");
+        let surpriseClosing = false;
+
+        function closeSurprise() {
+            if (surpriseClosing) {
+                return;
+            }
+
+            surpriseClosing = true;
+            openSurpriseButton.disabled = true;
+            surpriseOverlay.classList.add("is-closing");
+
+            window.setTimeout(() => {
+                surpriseOverlay.hidden = true;
+                surpriseOverlay.classList.remove("is-closing");
+                openSurpriseButton.disabled = false;
+                surpriseClosing = false;
+                document.body.classList.remove("surprise-open");
+                birthdayPage.inert = false;
+                birthdayPage.removeAttribute("aria-hidden");
+                document.getElementById("birthday-title").focus();
+            }, reducedMotion.matches ? 0 : 500);
+        }
+
+        function showSurprise() {
+            surpriseOverlay.hidden = false;
+            surpriseOverlay.classList.remove("is-closing");
+            document.body.classList.add("surprise-open");
+            deliveryStage.classList.remove("walk-in");
+            void deliveryStage.offsetWidth;
+            deliveryStage.classList.add("walk-in");
+            birthdayPage.inert = true;
+            birthdayPage.setAttribute("aria-hidden", "true");
+            openSurpriseButton.focus();
+        }
+
+        openSurpriseButton.addEventListener("click", closeSurprise);
+        replaySurpriseButton.addEventListener("click", showSurprise);
+
+        gameButton.addEventListener("click", () => {
+            const isOpening = gamePanel.hidden;
+            gamePanel.hidden = !isOpening;
+            gameFrame.src = isOpening ? gameFrame.dataset.src : "about:blank";
+            gameButton.setAttribute("aria-expanded", String(isOpening));
+            gameButton.firstChild.textContent = isOpening
+                ? "Close Catch My Love "
+                : "Play Catch My Love ";
+            status.textContent = isOpening
+                ? "Your birthday game is ready."
+                : "Your birthday game is closed.";
+        });
+
+        letterButton.addEventListener("click", () => {
+            const isOpening = letter.hidden;
+            letter.hidden = !isOpening;
+            letterButton.setAttribute("aria-expanded", String(isOpening));
+            letterButton.firstChild.textContent = isOpening
+                ? "Close your birthday letter "
+                : "Open your birthday letter ";
+
+            if (isOpening) {
+                letter.focus({ preventScroll: true });
+                status.textContent = "Your birthday letter is open.";
+            } else {
+                status.textContent = "Your birthday letter is closed.";
+            }
+        });
+
+        function createHeart() {
+            if (reducedMotion.matches || document.querySelectorAll(".heart").length >= 35) {
+                return;
+            }
+
+            const heart = document.createElement("span");
+            heart.className = "heart";
+            heart.setAttribute("aria-hidden", "true");
+            heart.textContent = Math.random() > 0.5 ? "♥" : "♡";
+            heart.style.setProperty("--left", `${Math.random() * 100}vw`);
+            heart.style.setProperty("--size", `${16 + Math.random() * 24}px`);
+            heart.style.setProperty("--duration", `${3 + Math.random() * 2}s`);
+            heart.addEventListener("animationend", () => heart.remove(), { once: true });
+            document.body.appendChild(heart);
+        }
+
+        heartsButton.addEventListener("click", () => {
+            if (reducedMotion.matches) {
+                status.textContent = "Sending you a million hugs and kisses! ❤️😘";
+                return;
+            }
+
+            for (let i = 0; i < 24; i += 1) {
+                window.setTimeout(createHeart, i * 75);
+            }
+            status.textContent = "A shower of love, just for you! ❤️";
+        });
+    </script>
+</body>
+</html>
