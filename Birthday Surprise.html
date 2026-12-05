@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#6b2947">
+    <title>A Birthday Surprise for Thandiwe</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            display: grid;
+            min-width: 280px;
+            min-height: 100vh;
+            margin: 0;
+            padding: 24px;
+            place-items: center;
+            background: linear-gradient(145deg, #ff789a, #c95383 55%, #6b2947);
+            color: #fffaf7;
+            font-family: Georgia, "Times New Roman", serif;
+            text-align: center;
+        }
+
+        main {
+            width: min(100%, 560px);
+            padding: clamp(28px, 8vw, 56px);
+            border: 1px solid rgba(255, 255, 255, .35);
+            border-radius: 24px;
+            background: rgba(72, 22, 49, .24);
+            box-shadow: 0 20px 60px rgba(58, 15, 39, .24);
+        }
+
+        .gift {
+            margin: 0 0 16px;
+            font-size: clamp(5rem, 22vw, 8rem);
+            line-height: 1.1;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(2rem, 8vw, 3.2rem);
+            font-weight: 400;
+            line-height: 1.15;
+        }
+
+        p {
+            margin: 16px 0 24px;
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        button,
+        .home-link {
+            display: inline-flex;
+            min-height: 50px;
+            align-items: center;
+            justify-content: center;
+            padding: 13px 22px;
+            border: 0;
+            border-radius: 999px;
+            background: #fffaf7;
+            color: #54243e;
+            cursor: pointer;
+            font: 700 1rem Arial, sans-serif;
+            text-decoration: none;
+        }
+
+        button:hover,
+        .home-link:hover {
+            background: #ffe5eb;
+        }
+
+        button:focus-visible,
+        .home-link:focus-visible {
+            outline: 3px solid #fff;
+            outline-offset: 4px;
+        }
+
+        #surprise[hidden] {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <section id="gift-screen" aria-labelledby="gift-title">
+            <div class="gift" aria-hidden="true">🎁</div>
+            <h1 id="gift-title">A little surprise for you</h1>
+            <p>I made this just for you. Ready to open your gift?</p>
+            <button id="open-gift" type="button">Open your gift 🎁</button>
+        </section>
+
+        <section id="surprise" aria-labelledby="birthday-title" aria-live="polite" hidden>
+            <div class="gift" aria-hidden="true">🎂❤️🎉</div>
+            <h1 id="birthday-title" tabindex="-1">Happy Birthday, Thandiwe!</h1>
+            <p>You make every day brighter and every moment special. Today is all about you. 💕</p>
+            <a class="home-link" href="GF CODE.html">Continue to your birthday page ❤️</a>
+        </section>
+    </main>
+
+    <script>
+        const giftScreen = document.getElementById("gift-screen");
+        const surprise = document.getElementById("surprise");
+        const birthdayTitle = document.getElementById("birthday-title");
+
+        document.getElementById("open-gift").addEventListener("click", () => {
+            giftScreen.hidden = true;
+            surprise.hidden = false;
+            birthdayTitle.focus();
+        });
+    </script>
+</body>
+</html>
